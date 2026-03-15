@@ -1,0 +1,9 @@
+sudo: required
+services: 
+  - docker
+
+before_install:
+  - docker build -t tutorial/docker-react -f Dockerfile.dev .
+
+script:
+  - docker run tutorial/docker-react  npm run test -- --coverage
